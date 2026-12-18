@@ -1,0 +1,33 @@
+# ============================================================================
+# Exemplo de configuração de MCP para o Codex (SEM CHAVES REAIS)
+#
+# Onde fica o arquivo real no seu computador:
+#   - Windows: C:\Users\SEU_USUARIO\.codex\config.toml  (%USERPROFILE%\.codex\config.toml)
+#   - macOS:   /Users/SEU_USUARIO/.codex/config.toml    (~/.codex/config.toml)
+#
+# IMPORTANTE:
+#   1. Nunca salve chaves reais dentro deste repositório.
+#   2. Descubra o caminho exato do uvx antes de preencher:
+#        - Windows (PowerShell): (Get-Command uvx).Source
+#        - macOS / Linux:        command -v uvx
+#   3. Reinicie o aplicativo após salvar e confira com /mcp em uma nova conversa.
+# ============================================================================
+
+# 1) Pluggy Docs MCP — servidor remoto (Streamable HTTP), gratuito e sem chave.
+#    Usado apenas para consultar a documentação e referência da API brasileira.
+[mcp_servers.pluggy]
+url = "https://mcp.pluggy.ai/mcp"
+
+# 2) Plaid Sandbox MCP — servidor local (STDIO) iniciado via uvx.
+#    Usado para criar um Item de teste no Sandbox e obter dados fictícios.
+[mcp_servers.plaid]
+# No Windows, use barras normais ou barras duplas invertidas no caminho do uvx.exe:
+# Exemplo Windows: "C:/Users/SEU_USUARIO/.local/bin/uvx.exe"
+# Exemplo macOS:   "/Users/SEU_USUARIO/.local/bin/uvx"
+command = "C:/Users/SEU_USUARIO/.local/bin/uvx.exe"
+args = ["mcp-server-plaid"]
+startup_timeout_sec = 60
+
+[mcp_servers.plaid.env]
+PLAID_CLIENT_ID = "COLE_SEU_CLIENT_ID"
+PLAID_SECRET = "COLE_SEU_SANDBOX_SECRET"

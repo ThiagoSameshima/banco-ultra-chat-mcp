@@ -1,0 +1,17 @@
+{
+  "$comment": "Exemplo genérico para clientes MCP que usam JSON (Cursor, Claude Desktop, VS Code, Antigravity). NÃO coloque chaves reais neste arquivo versionado.",
+  "mcpServers": {
+    "pluggy": {
+      "type": "streamable-http",
+      "url": "https://mcp.pluggy.ai/mcp"
+    },
+    "plaid": {
+      "command": "C:/Users/SEU_USUARIO/.local/bin/uvx.exe",
+      "args": ["mcp-server-plaid"],
+      "env": {
+        "PLAID_CLIENT_ID": "COLE_SEU_CLIENT_ID",
+        "PLAID_SECRET": "COLE_SEU_SANDBOX_SECRET"
+      }
+    }
+  }
+}
